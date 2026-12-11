@@ -4,6 +4,7 @@ import type { Votes, VoteType } from '@/types/votes';
 import { CafeInfo } from '@/components/CafeInfo/CafeInfo';
 import { VoteOptions } from '@/components/VoteOptions/VoteOptions';
 import { VoteStats } from '@/components/VoteStats/VoteStats';
+import { Notification } from '@/components/Notification/Notification';
 
 export function App() {
   const [votes, setVotes] = useState<Votes>({
@@ -37,11 +38,15 @@ export function App() {
     <div className={styles.app}>
       <CafeInfo />
       <VoteOptions onVote={addVote} onReset={resetVotes} canReset={true} />
-      <VoteStats
-        votes={votes}
-        totalVotes={totalVotes}
-        positiveRate={positiveRate}
-      />
+      {totalVotes > 0 ? (
+        <VoteStats
+          votes={votes}
+          totalVotes={totalVotes}
+          positiveRate={positiveRate}
+        />
+      ) : (
+        <Notification />
+      )}
     </div>
   );
 }
