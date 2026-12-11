@@ -34,10 +34,12 @@ export function App() {
     ? Math.round((votes.good / totalVotes) * 100)
     : 0;
 
+  const canReset = totalVotes > 0;
+
   return (
     <div className={styles.app}>
       <CafeInfo />
-      <VoteOptions onVote={addVote} onReset={resetVotes} canReset={true} />
+      <VoteOptions onVote={addVote} onReset={resetVotes} canReset={canReset} />
       {totalVotes > 0 ? (
         <VoteStats
           votes={votes}
