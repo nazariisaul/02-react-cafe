@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Votes, VoteType } from '@/types/votes';
-import { CafeInfo } from '../CafeInfo/CafeInfo';
+import { CafeInfo } from '@/components/CafeInfo/CafeInfo';
+import { VoteOptions } from '@/components/VoteOptions/VoteOptions';
 import styles from './App.module.css';
 
 export function App() {
@@ -28,6 +29,7 @@ export function App() {
   return (
     <div className={styles.app}>
       <CafeInfo />
+      <VoteOptions onVote={addVote} onReset={resetVotes} canReset={true} />
     </div>
   );
 }
